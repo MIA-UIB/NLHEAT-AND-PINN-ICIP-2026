@@ -1,0 +1,20 @@
+# Denoise the IPOL dataset with a PDE-based model (Table 1).
+#   python solve.py solver=<heat|tvflow|perona_malik|catte_et_al|you_kaveh|nlmeans|fractional_heat|nlheat> noise_sigma=<10|25|50>
+defaults:
+  - solver: nlheat
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+noise_sigma: 25          # AWGN standard deviation (8-bit scale)
+seed: 42                 # seed of the noise realisation
+data: data/IPOLmini          # folder with the clean images
+device: cpu              # cpu | cuda | mps
+oracle: true             # true: return the best-PSNR iterate (as in the paper); false: run max_steps iterations
+save_images: true
+output_dir: results/solve/s${noise_sigma}/${solver.name}
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null

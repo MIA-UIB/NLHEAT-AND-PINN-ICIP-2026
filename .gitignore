@@ -1,0 +1,18 @@
+# Outputs
+results/
+logs/
+lightning_logs/
+outputs/
+
+# Environment / editors
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env
+*.json

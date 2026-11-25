@@ -1,0 +1,9 @@
+# Same architecture trained in a supervised manner with the MSE to the ground truth ("Baseline" in Table 2).
+# `best` holds the per-noise-level values used in Table 2 (K = number of stages).
+name: baseline
+best:
+  '10': {stages: 3}
+  '25': {stages: 6}
+stages: ${oc.select:'picnn.best.${noise_sigma}.stages',3}
+loss:
+  name: mse

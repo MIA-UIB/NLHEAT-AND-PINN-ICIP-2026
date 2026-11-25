@@ -1,0 +1,18 @@
+# Regularised Perona-Malik model of Catte, Lions, Morel & Coll (1992): g evaluated on |grad G_sigma * u|.
+# `best` holds the per-noise-level values used in Table 1 (selected for `noise_sigma`);
+# other noise levels fall back to the default after the comma. Any value can be overridden
+# from the command line, e.g. solver.params.dt=0.1.
+# max_steps is the maximum number of time steps (oracle stopping is used when ground truth is available).
+name: catte_et_al
+best:
+  '10': {K: 5}
+  '25': {K: 15}
+  '50': {K: 30}
+params:
+  dt: 0.25
+  K: ${oc.select:'solver.best.${noise_sigma}.K',15}   # 8-bit grey levels
+  sigma: 1.0
+  detector_function: inverse
+  max_steps: 51
+  patience: 100
+  save_times: []

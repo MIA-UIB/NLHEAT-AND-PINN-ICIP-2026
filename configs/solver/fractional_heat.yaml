@@ -1,0 +1,14 @@
+# Fractional heat equation u_t = -alpha (-Delta)^s u (Gatto & Hesthaven, 2015), semi-implicit FD scheme
+# with the truncated kernel |z|^(-2-2s) on a (2R+1)x(2R+1) stencil.
+# Values used in Table 1 for all noise levels. Any value can be overridden
+# from the command line, e.g. solver.params.dt=0.1.
+# max_steps is the maximum number of time steps (oracle stopping is used when ground truth is available).
+name: fractional_heat
+params:
+  dt: 0.05
+  alpha: 0.5
+  s: 0.999           # fractional order s in (0, 1); performance improves as s -> 1
+  radius: 7          # R
+  max_steps: 501
+  patience: 50
+  save_times: []

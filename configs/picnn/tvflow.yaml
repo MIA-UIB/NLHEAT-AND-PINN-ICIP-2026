@@ -1,0 +1,11 @@
+# PICNN trained with the TV-flow physics-informed loss.
+# `best` holds the per-noise-level values used in Table 2 (K = number of stages).
+name: tvflow
+best:
+  '10': {stages: 3}
+  '25': {stages: 6}
+stages: ${oc.select:'picnn.best.${noise_sigma}.stages',3}
+loss:
+  name: tvflow
+  tau: 0.05
+  alpha: 0.5

@@ -1,0 +1,17 @@
+# Perona-Malik equation u_t = div(g(|grad u|) grad u), g(s) = 1/(1+(s/K)^2) (Perona & Malik, 1990).
+# `best` holds the per-noise-level values used in Table 1 (selected for `noise_sigma`);
+# other noise levels fall back to the default after the comma. Any value can be overridden
+# from the command line, e.g. solver.params.dt=0.1.
+# max_steps is the maximum number of time steps (oracle stopping is used when ground truth is available).
+name: perona_malik
+best:
+  '10': {K: 15}
+  '25': {K: 15}
+  '50': {K: 15}
+params:
+  dt: 0.25
+  K: ${oc.select:'solver.best.${noise_sigma}.K',15}   # 8-bit grey levels
+  detector_function: inverse
+  max_steps: 5001
+  patience: 100
+  save_times: []

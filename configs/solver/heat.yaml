@@ -1,0 +1,11 @@
+# Heat equation u_t = alpha * Delta u (Koenderink, 1984), semi-implicit scheme.
+# Values used in Table 1 for all noise levels. Any value can be overridden
+# from the command line, e.g. solver.params.dt=0.1.
+# max_steps is the maximum number of time steps (oracle stopping is used when ground truth is available).
+name: heat
+params:
+  dt: 0.25
+  alpha: 0.5
+  max_steps: 5001
+  patience: 100
+  save_times: []

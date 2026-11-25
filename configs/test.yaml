@@ -1,0 +1,18 @@
+# Evaluate a trained PICNN on IPOL (Table 2).
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+noise_sigma: 10
+seed: 42
+data: data/IPOLmini
+checkpoint: checkpoints/picnn_nlheat_s${noise_sigma}.pt
+device: cpu
+save_images: true
+output_dir: results/picnn/s${noise_sigma}
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null

@@ -1,0 +1,22 @@
+# Proposed nonlocal heat equation, Eq. (2), solved with the semi-implicit scheme (5).
+# The weights omega of Eq. (3) use p x p patches, a q x q search window (window_size), the
+# filtering parameter h and are computed on G_sigma * u_0 (filter_sigma).
+# `best` holds the per-noise-level values used in Table 1 (selected for `noise_sigma`);
+# other noise levels fall back to the default after the comma. Any value can be overridden
+# from the command line, e.g. solver.params.dt=0.1.
+# max_steps is the maximum number of time steps (oracle stopping is used when ground truth is available).
+name: nlheat
+best:
+  '10': {window_size: 21, h: 0.12, filter_sigma: 0.4}
+  '25': {window_size: 15, h: 0.18, filter_sigma: 0.5}
+  '50': {window_size: 15, h: 0.25, filter_sigma: 0.6}
+params:
+  dt: 0.01
+  max_steps: 5000
+  patience: 50
+  save_times: []
+weights:
+  patch_size: 3
+  window_size: ${oc.select:'solver.best.${noise_sigma}.window_size',15}
+  h: ${oc.select:'solver.best.${noise_sigma}.h',0.18}
+  filter_sigma: ${oc.select:'solver.best.${noise_sigma}.filter_sigma',0.5}
