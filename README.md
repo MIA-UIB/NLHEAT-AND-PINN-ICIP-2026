@@ -1,7 +1,7 @@
 # The Nonlocal Heat Equation: Bridging PDE Modeling and Physics-Informed CNNs
 
 **The Nonlocal Heat Equation: Bridging PDE Modeling and Physics-Informed Convolutional Neural Networks**  
-Bartomeu Garau, Catalina Sbert, Joan Duran
+Bartomeu Garau, Catalina Sbert, Joan Duran\
 *Dept. of Mathematics and Computer Science & IAC3, Universitat de les Illes Balears*
 
 [![ICIP 2026](https://img.shields.io/badge/IEEE-ICIP%202026-blue.svg)](https://ieeexplore.ieee.org/abstract/document/11630463)
@@ -136,8 +136,6 @@ If you find this work useful, please cite:
 
 ## 🙏 Acknowledgements
 
-This work was funded by MCIN/AEI/10.13039/501100011033 and by ``ERDF A way of making Europe'', European Union, under grant PID2021-125711OB-I00.
-Bartomeu Garau is grateful for the funding provided by the Conselleria d'Educació i Universitats (GOIB) under grant FPU2025-008-C.
-The authors gratefully acknowledge the supercomputing resources provided by the Balearic Islands Centre for Supercomputing and AI (BSAI).
+This work was funded by MCIN/AEI/10.13039/501100011033 and by ``ERDF A way of making Europe'', European Union, under grant PID2021-125711OB-I00. Bartomeu Garau is grateful for the funding provided by the Conselleria d'Educació i Universitats (GOIB) under grant FPU2025-008-C. The authors gratefully acknowledge the supercomputing resources provided by the Balearic Islands Centre for Supercomputing and AI (BSAI).
 
 The network in `src/networks/drunet.py` is adapted from the DRUNet of [KAIR](https://github.com/cszn/KAIR) (Kai Zhang, MIT License), and `src/operators/gaussian.py` from a [PyTorch forum post](https://discuss.pytorch.org/t/is-there-anyway-to-do-gaussian-filtering-for-an-image-2d-3d-in-pytorch/12351/8) by Adrian Sahlman. The test images are from [Buades, Coll & Morel (IPOL 2011)](https://doi.org/10.5201/ipol.2011.bcm_nlm).
