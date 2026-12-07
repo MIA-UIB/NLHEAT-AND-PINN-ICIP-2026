@@ -1,7 +1,7 @@
 # The Nonlocal Heat Equation: Bridging PDE Modeling and Physics-Informed CNNs
 
 **The Nonlocal Heat Equation: Bridging PDE Modeling and Physics-Informed Convolutional Neural Networks**  
-Bartomeu Garau, Catalina Sbert, Joan Duran*  
+Bartomeu Garau, Catalina Sbert, Joan Duran
 *Dept. of Mathematics and Computer Science & IAC3, Universitat de les Illes Balears*
 
 [![ICIP 2026](https://img.shields.io/badge/IEEE-ICIP%202026-blue.svg)](https://ieeexplore.ieee.org/abstract/document/11630463)
