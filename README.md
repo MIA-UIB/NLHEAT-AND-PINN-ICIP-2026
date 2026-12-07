@@ -27,7 +27,7 @@ State-of-the-art image restoration methods rely primarily on deep learning, whic
 
    ```bash
    git clone https://github.com/MIA-UIB/NLHEAT-AND-PINN-ICIP-2026.git
-   cd PDEnPINN
+   cd NLHEAT-AND-PINN-ICIP-2026
    ```
 
 2. Create a virtual environment (Python ≥ 3.10) and install the dependencies:
